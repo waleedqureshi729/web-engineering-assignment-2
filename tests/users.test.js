@@ -6,7 +6,7 @@ import request from "supertest";
 import app from "../server.js";
 import pool from "../db.js";
 
-// Run before testing
+
 before(async () => {
 
     await pool.query(`
@@ -19,14 +19,14 @@ before(async () => {
 
 });
 
-// Integration test
+
 test("POST /users should create and store a user", async () => {
 
     const email = `test${Date.now()}@example.com`;
 
     try {
 
-        // Send POST request
+        
         const response = await request(app)
             .post("/users")
             .send({
@@ -34,14 +34,14 @@ test("POST /users should create and store a user", async () => {
                 email: email
             });
 
-        // Check response status
+      
         assert.equal(response.status, 201);
 
-        // Check returned user information
+       
         assert.equal(response.body.name, "Ali");
         assert.equal(response.body.email, email);
 
-        // Check actual database record
+        
         const result = await pool.query(
             "SELECT * FROM users WHERE email = $1",
             [email]
@@ -54,7 +54,7 @@ test("POST /users should create and store a user", async () => {
 
     } finally {
 
-        // Clean up test data
+        
         await pool.query(
             "DELETE FROM users WHERE email = $1",
             [email]
@@ -64,7 +64,6 @@ test("POST /users should create and store a user", async () => {
 
 });
 
-// Close database connection
 after(async () => {
     await pool.end();
 });

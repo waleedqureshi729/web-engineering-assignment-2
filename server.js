@@ -6,7 +6,7 @@ const app = express();
 
 app.use(express.json());
 
-// Register a new user
+
 app.post("/users", async (req, res) => {
 
     try {
